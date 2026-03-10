@@ -1,0 +1,25 @@
+# Standalone CI for mesh-php.
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Install dependencies
+        run: composer install --no-progress
+
+      - name: Verify autoload
+        run: php -r "require 'vendor/autoload.php'; new \Mesh\Client\MeshClient('https://api.example.com'); echo 'OK';"
